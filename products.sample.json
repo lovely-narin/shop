@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "나린",
+    "handle": "@lovely.narin",
+    "bio": "신기템·아이디어템·캠핑·아이용품 중\n별점 4.5↑·후기 100개↑만 골라 진열해요",
+    "avatar": "img/avatar.jpg",
+    "links": {
+      "instagram": "",
+      "threads": "",
+      "youtube": "https://www.youtube.com/@lovely_narin"
+    }
+  },
+  "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "ai_notice": "나린은 AI로 만든 가상 인물이에요.\n써 본 후기 아님 · 판매 페이지 기준으로 골라요.",
+  "products": [
+    {
+      "no": 1,
+      "cat": "신기템",
+      "store": "쿠팡",
+      "name": "[샘플] 손대면 켜지는 무드등 SuperLongModelNameXK-2000Pro 충전식 마그네틱 부착형 3단 밝기",
+      "desc": "샘플 상품이에요. 이름이 아주 길 때 글자가 넘치지 않는지 보는 칸이에요.",
+      "price": "12,900원",
+      "rating": 4.7,
+      "reviews": 2381,
+      "icon": "💡",
+      "img": "_preview/sample_img/s1.jpg",
+      "link": "https://example.com/sample-1"
+    },
+    {
+      "no": 2,
+      "cat": "캠핑",
+      "store": "쿠팡",
+      "name": "[샘플] 접이식 캠핑 랜턴",
+      "desc": "샘플 상품 · 사진이 있는 카드",
+      "price": "18,500원",
+      "rating": 4.8,
+      "reviews": 912,
+      "icon": "🏕️",
+      "img": "_preview/sample_img/s2.jpg",
+      "link": "https://example.com/sample-2"
+    },
+    {
+      "no": 3,
+      "cat": "아이용품",
+      "store": "쿠팡",
+      "name": "[샘플] 실리콘 턱받이 2개 세트",
+      "desc": "샘플 상품 · 사진 없이 이모지로 보이는 카드",
+      "price": "9,900원",
+      "rating": 4.6,
+      "reviews": 15402,
+      "icon": "🍼",
+      "img": "",
+      "link": "https://example.com/sample-3"
+    }
+  ]
+}
