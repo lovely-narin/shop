@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>나린이의 쇼룸 · AI 가상 인물 나린</title>
-<meta name="description" content="AI로 만든 가상 인물 나린이 생활이 편해지는 아이템 중 검증된 후기 제품만 골라 진열하는 쇼룸.">
+<meta name="description" content="AI로 만든 가상 인물 나린이 생활이 편해지는 아이디어템 중 검증된 후기 제품만 골라 진열하는 쇼룸.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="나린이의 쇼룸">
-<meta property="og:description" content="AI 가상 인물 나린이 생활이 편해지는 아이템 중 검증된 후기만 소개해요 · 판매 페이지 기준">
+<meta property="og:description" content="AI 가상 인물 나린이 생활이 편해지는 아이디어템 중 검증된 후기 제품만 소개해요">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EDEAE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121115" media="(prefers-color-scheme: dark)">
@@ -177,14 +177,14 @@
     <div class="eyebrow">Narin's Showroom</div>
     <h1 class="name" id="name">나린</h1>
     <div class="handle" id="handle">@lovely.narin</div>
-    <p class="bio" id="bio">AI 가상 인물 나린이 골라요<br>생활이 편해지는 아이템 중 검증된 후기만 소개해요</p>
+    <p class="bio" id="bio">AI 가상 인물 나린이 골라요<br>생활이 편해지는 아이디어템 중 검증된 후기 제품만 소개해요</p>
     <div class="ai-notice" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI 가상 인물 나린이<br>검증된 후기 제품만 골라 소개해요.</span></div>
     <nav class="socials" id="socials" aria-label="나린 채널"></nav>
   </header>
 
   <main class="shelf" aria-labelledby="shelfTitle">
     <div class="shelf-h">
-      <h2 id="shelfTitle">진열대<small>검증된 후기 · 판매 페이지 기준</small></h2>
+      <h2 id="shelfTitle">진열대<small>생활이 편해지는 아이디어템 중 검증된 후기 제품만 소개해요</small></h2>
       <span class="count" id="count"></span>
     </div>
     <div class="search-box">
@@ -203,7 +203,7 @@
   <footer>
     <div class="brand">© 나린이의 쇼룸</div>
     <div>나린은 AI로 만든 가상 인물이에요 · 제품은 직접 써 본 게 아니라 판매 페이지 기준으로 골랐어요.</div>
-    <div>가격·재고·후기 수는 판매 페이지에서 바뀔 수 있어요. 사기 전에 판매 페이지를 꼭 확인해 주세요.</div>
+    <div>가격·재고는 판매 페이지에서 바뀔 수 있어요. 사기 전에 판매 페이지를 꼭 확인해 주세요.</div>
   </footer>
 </div>
 
@@ -463,8 +463,7 @@ function cardHtml(x){
   const img = safeImg(p.img);
   const st = STORES[p.store] || STORE_FALLBACK;
   const score = [];
-  if (typeof p.rating === "number") score.push('<span class="star">★</span> ' + E(p.rating.toFixed(1)));
-  if (typeof p.reviews === "number") score.push("후기 " + E(p.reviews.toLocaleString("ko-KR")));
+  // 12-18 사용자 '진열대에 별점 이런 거 빼고' = 카드에 별점·후기 수 안 보임(products.json 값은 남김)
   const inner =
     '<span class="stage' + (img ? ' has-img' : '') + '">' +
       (img ? '<img src="' + E(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="emoji">' + E(p.icon || "🎁") + '</span>') +
