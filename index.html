@@ -202,7 +202,8 @@ const PICK = /^\d{1,3}$/.test(params.get("pick") || "") ? Number(params.get("pic
    인스타는 프로필 링크에 utm_source=ig 를 스스로 붙이므로 별칭으로 통일. */
 const SOURCE_ALIAS = { ig:"instagram", insta:"instagram", instagram:"instagram",
                        th:"threads", threads:"threads",
-                       yt:"youtube", youtube:"youtube", shorts:"youtube", etc:"etc" };
+                       yt:"youtube", youtube:"youtube", shorts:"youtube",
+                       naver:"naver", blog:"naver", clip:"naver", etc:"etc" };
 function detectSource(){
   const raw = (params.get("from") || params.get("ref") || params.get("utm_source") || "").toLowerCase().trim();
   if (raw) return SOURCE_ALIAS[raw] || raw.replace(/[^a-z0-9_-]/g, "").slice(0, 20) || "etc";
@@ -212,6 +213,7 @@ function detectSource(){
   if (/(^|\.)instagram\.com$/.test(host)) return "instagram";
   if (/(^|\.)threads\.(net|com)$/.test(host)) return "threads";
   if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return "youtube";
+  if (/(^|\.)naver\.com$/.test(host)) return "naver";
   return "etc";
 }
 const SOURCE = detectSource();
