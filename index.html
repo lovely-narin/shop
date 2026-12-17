@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>나린이의 쇼룸 · AI 가상 인물 나린</title>
-<meta name="description" content="AI로 만든 가상 인물 나린이 별점 4.5 이상·후기 100개 이상인 생활이 편해지는 아이디어템을 골라 진열하는 쇼룸.">
+<meta name="description" content="AI로 만든 가상 인물 나린이 생활이 편해지는 아이템 중 검증된 후기 제품만 골라 진열하는 쇼룸.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="나린이의 쇼룸">
-<meta property="og:description" content="AI 가상 인물 나린이 별점 4.5↑·후기 100개↑ 물건만 골라 진열해요 · 판매 페이지 기준">
+<meta property="og:description" content="AI 가상 인물 나린이 생활이 편해지는 아이템 중 검증된 후기만 소개해요 · 판매 페이지 기준">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EDEAE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121115" media="(prefers-color-scheme: dark)">
@@ -92,7 +92,24 @@
   .shelf-h h2 small{font-family:var(--sans);font-weight:400;font-size:12px;color:var(--sub);margin-left:6px;letter-spacing:0;}
   .count{font-size:12.5px;color:var(--sub);white-space:nowrap;}
   .count:empty{display:none;}
-  .chips{display:flex;gap:7px;flex-wrap:wrap;padding:12px 0 2px;}
+  .search-box{padding:12px 0 2px;width:100%;max-width:100%;}
+  .search-inner{position:relative;display:flex;align-items:center;width:100%;min-width:0;}
+  .search-ico{position:absolute;left:13px;font-size:14px;color:var(--sub);pointer-events:none;line-height:1;}
+  .search-input{width:100%;min-width:0;max-width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+                padding:10px 38px 10px 36px;font-size:14px;color:var(--ink);font-family:var(--sans);outline:none;transition:border-color .15s,box-shadow .15s;}
+  .search-input:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-soft);}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;}
+  .search-input::placeholder{color:var(--sub);opacity:.85;}
+  .search-clear{position:absolute;right:10px;border:none;background:var(--stage);color:var(--ink-2);width:22px;height:22px;
+                border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;}
+  .search-clear.show{display:flex;}
+  .search-clear:hover{background:var(--line);}
+  .more-wrap{padding-top:16px;text-align:center;}
+  .more-wrap[hidden]{display:none;}
+  .more-btn{font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);
+            border-radius:999px;padding:10px 22px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s;}
+  .more-btn:hover{border-color:var(--rose);}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 0 2px;}
   .chips:empty{display:none;}
   .chip{font-family:var(--sans);font-size:13px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
         border-radius:999px;padding:6px 13px;cursor:pointer;}
@@ -112,8 +129,8 @@
   .stage .emoji{font-family:var(--emoji);font-size:52px;line-height:1;transform:translateY(-6%);position:relative;z-index:1;}
   .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .stage.has-img::after{display:none;}
-  .no{position:absolute;top:8px;left:8px;z-index:2;font-family:var(--serif);font-size:11px;color:var(--ink);
-      background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 8px;}
+  .no{position:absolute;top:8px;left:8px;z-index:2;font-family:var(--serif);font-weight:700;font-size:11.5px;color:var(--ink);
+      background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
   .pick-tag{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;color:var(--rose-on);background:var(--rose);
             border-radius:999px;padding:2px 8px;white-space:nowrap;}
   .info{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;flex:1;min-width:0;}
@@ -160,18 +177,26 @@
     <div class="eyebrow">Narin's Showroom</div>
     <h1 class="name" id="name">나린</h1>
     <div class="handle" id="handle">@lovely.narin</div>
-    <p class="bio" id="bio">AI 가상 인물 나린이 골라요<br>생활이 편해지는 아이디어템 중 별점 4.5↑·후기 100개↑만</p>
-    <div class="ai-notice" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI 가상 인물 나린이<br>별점·후기 숫자로 골라요.</span></div>
+    <p class="bio" id="bio">AI 가상 인물 나린이 골라요<br>생활이 편해지는 아이템 중 검증된 후기만 소개해요</p>
+    <div class="ai-notice" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI 가상 인물 나린이<br>검증된 후기 제품만 골라 소개해요.</span></div>
     <nav class="socials" id="socials" aria-label="나린 채널"></nav>
   </header>
 
   <main class="shelf" aria-labelledby="shelfTitle">
     <div class="shelf-h">
-      <h2 id="shelfTitle">진열대<small>별점 4.5↑ · 후기 100개↑</small></h2>
+      <h2 id="shelfTitle">진열대<small>검증된 후기 · 판매 페이지 기준</small></h2>
       <span class="count" id="count"></span>
+    </div>
+    <div class="search-box">
+      <div class="search-inner">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" class="search-input" type="search" inputmode="search" placeholder="번호(예: 1, 3번) 또는 상품명·카테고리 검색" aria-label="상품 번호 또는 이름 검색" autocomplete="off">
+        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
     </div>
     <div class="chips" id="chips" role="group" aria-label="카테고리"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="more-wrap" id="moreWrap" hidden><button id="moreBtn" class="more-btn" type="button"></button></div>
     <noscript><div class="loaderr">진열대를 보려면 자바스크립트를 켜 주세요.</div></noscript>
   </main>
 
@@ -245,6 +270,11 @@ function track(event, data){
         window.goatcounter.count({ event:true,
           path:  "click/" + SOURCE + "/social/" + (payload.channel || "etc"),
           title: "social:" + (payload.channel || "etc") + " (" + SOURCE + ")" });
+      } else if (event === "search") {
+        const slen = Number(payload.len) || 0;
+        window.goatcounter.count({ event:true,
+          path:  "search/" + SOURCE + "/" + slen,
+          title: "search len=" + slen + " (" + SOURCE + ")" });
       }
     }
   } catch(e){}
@@ -278,8 +308,55 @@ const SOCIALS = [
 ];
 
 const $ = id => document.getElementById(id);
+const PAGE_SIZE = 30;
 let DATA = null;
 let active = "전체";
+let searchQuery = (params.get("q") || "").trim();
+let visibleLimit = PAGE_SIZE;
+let searchTrackTimer = 0;
+
+const searchInputEl = $("searchInput");
+const searchClearEl = $("searchClear");
+const moreWrapEl = $("moreWrap");
+const moreBtnEl = $("moreBtn");
+
+function scheduleSearchTrack(q){
+  if (searchTrackTimer) clearTimeout(searchTrackTimer);
+  const t = String(q || "").trim();
+  if (!t) return;
+  searchTrackTimer = setTimeout(() => track("search", { len: t.length }), 500);
+}
+
+if (searchInputEl) {
+  if (searchQuery) {
+    searchInputEl.value = searchQuery;
+    if (searchClearEl) searchClearEl.classList.add("show");
+  }
+  searchInputEl.addEventListener("input", () => {
+    searchQuery = searchInputEl.value || "";
+    visibleLimit = PAGE_SIZE;
+    if (searchClearEl) searchClearEl.classList.toggle("show", searchQuery.trim().length > 0);
+    if (DATA) renderGrid();
+    scheduleSearchTrack(searchQuery);
+  });
+}
+if (searchClearEl && searchInputEl) {
+  searchClearEl.addEventListener("click", () => {
+    if (searchTrackTimer) clearTimeout(searchTrackTimer);
+    searchQuery = "";
+    visibleLimit = PAGE_SIZE;
+    searchInputEl.value = "";
+    searchClearEl.classList.remove("show");
+    searchInputEl.focus();
+    if (DATA) renderGrid();
+  });
+}
+if (moreBtnEl) {
+  moreBtnEl.addEventListener("click", () => {
+    visibleLimit += PAGE_SIZE;
+    if (DATA) renderGrid();
+  });
+}
 
 function socialHtml(links){
   return SOCIALS.filter(s => safeUrl(links[s.key])).map(s =>
@@ -309,10 +386,25 @@ function renderProfile(){
 }
 
 function entries(){
+  const rawQ = searchQuery.trim().toLowerCase();
+  const numMatch = rawQ.match(/^#?0*(\d+)번?$/);
+  const numTarget = numMatch ? Number(numMatch[1]) : 0;
   return (DATA.products || []).map((p, i) => {
     const no = (typeof p.no === "number" && p.no > 0) ? p.no : i + 1;
-    return { p: p, no: no, picked: PICK > 0 && PICK === no };
+    const isUrlPick = PICK > 0 && PICK === no;
+    const isNumPick = numTarget > 0 && numTarget === no;
+    return { p: p, no: no, picked: isUrlPick || isNumPick, numPicked: isNumPick, urlPicked: isUrlPick };
   });
+}
+
+function matchesSearch(entry, rawQuery){
+  const q = (rawQuery || "").trim().toLowerCase();
+  if (!q) return true;
+  const numMatch = q.match(/^#?0*(\d+)번?$/);
+  if (numMatch && entry.no === Number(numMatch[1])) return true;
+  const p = entry.p || {};
+  const haystack = [p.name, p.desc, p.cat, p.store].join(" ").toLowerCase();
+  return haystack.indexOf(q) !== -1;
 }
 
 function renderChips(){
@@ -331,6 +423,7 @@ function renderChips(){
   ).join("");
   chips.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
     active = b.getAttribute("data-cat");
+    visibleLimit = PAGE_SIZE;
     chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     renderGrid();
   }));
@@ -358,7 +451,7 @@ function renderEmpty(){
   $("grid").innerHTML =
     '<div class="empty">' + EMPTY_SVG +
       '<h3>첫 진열 준비 중</h3>' +
-      '<p>별점 4.5↑ · 후기 100개↑ 물건만 골라<br>곧 이 진열대에 올려 둘게요.<br>영상에서 본 제품은 여기 번호로 찾을 수 있어요.</p>' +
+      '<p>검증된 후기 제품만 골라<br>곧 이 진열대에 올려 둘게요.<br>영상에서 본 제품은 여기 번호로 찾을 수 있어요.</p>' +
       (soc ? '<p>그동안 영상으로 먼저 구경해요</p><div class="socials" id="emptySocials">' + soc + '</div>' : '') +
     '</div>';
   bindSocial($("emptySocials"));
@@ -376,7 +469,7 @@ function cardHtml(x){
     '<span class="stage' + (img ? ' has-img' : '') + '">' +
       (img ? '<img src="' + E(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="emoji">' + E(p.icon || "🎁") + '</span>') +
       '<span class="no">No.' + String(x.no).padStart(2, "0") + '</span>' +
-      (x.picked ? '<span class="pick-tag">영상 속 제품</span>' : '') +
+      (x.picked ? '<span class="pick-tag">' + (x.numPicked && !x.urlPicked ? '찾은 번호' : '영상 속 제품') + '</span>' : '') +
     '</span>' +
     '<span class="info">' +
       '<span class="meta">' +
@@ -397,12 +490,35 @@ function cardHtml(x){
 
 function renderGrid(){
   const all = entries();
-  if (!all.length) { $("count").textContent = ""; renderEmpty(); return; }
-  const list = all.filter(x => active === "전체" || x.p.cat === active)
-                  .sort((a, b) => (b.picked ? 1 : 0) - (a.picked ? 1 : 0));
-  $("count").textContent = all.length + "개 진열 중";
+  if (!all.length) {
+    $("count").textContent = "";
+    if (moreWrapEl) moreWrapEl.hidden = true;
+    renderEmpty();
+    return;
+  }
+  const hasSearch = searchQuery.trim().length > 0;
+  const list = all.filter(x => (active === "전체" || x.p.cat === active || x.numPicked) && matchesSearch(x, searchQuery))
+                  .sort((a, b) => (b.numPicked ? 1 : 0) - (a.numPicked ? 1 : 0) || (b.picked ? 1 : 0) - (a.picked ? 1 : 0));
+  $("count").textContent = (!hasSearch && active === "전체")
+    ? (all.length + "개 진열 중")
+    : (list.length + " / " + all.length + "개");
   const grid = $("grid");
-  grid.innerHTML = list.map(cardHtml).join("");
+  if (!list.length) {
+    if (moreWrapEl) moreWrapEl.hidden = true;
+    grid.innerHTML = '<div class="empty"><p>번호나 이름으로 다시 찾아봐 👀</p></div>';
+    return;
+  }
+  const shown = list.slice(0, visibleLimit);
+  if (moreWrapEl && moreBtnEl) {
+    const rest = list.length - shown.length;
+    if (rest > 0) {
+      moreBtnEl.textContent = "더 보기 (" + rest + "개 더)";
+      moreWrapEl.hidden = false;
+    } else {
+      moreWrapEl.hidden = true;
+    }
+  }
+  grid.innerHTML = shown.map(cardHtml).join("");
   grid.querySelectorAll(".stage img").forEach(im => im.addEventListener("error", () => {
     const stage = im.parentNode, card = stage.closest(".item");
     const p = (all.find(x => String(x.no) === card.getAttribute("data-no")) || {}).p || {};

@@ -2,7 +2,7 @@
   "profile": {
     "name": "나린",
     "handle": "@lovely.narin",
-    "bio": "AI 가상 인물 나린이 골라요\n생활이 편해지는 아이디어템 중 별점 4.5↑·후기 100개↑만",
+    "bio": "AI 가상 인물 나린이 골라요\n생활이 편해지는 아이템 중 검증된 후기만 소개해요",
     "avatar": "img/avatar.jpg",
     "links": {
       "instagram": "https://www.instagram.com/lovely.narin",
@@ -11,7 +11,7 @@
     }
   },
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "ai_notice": "AI 가상 인물 나린이\n별점·후기 숫자로 골라요.",
+  "ai_notice": "AI 가상 인물 나린이\n검증된 후기 제품만 골라 소개해요.",
   "products": [
     {
       "no": 1,
@@ -60,6 +60,18 @@
       "icon": "🚗",
       "img": "",
       "link": "https://link.coupang.com/a/jykAuuuq6u"
+    },
+    {
+      "no": 5,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "아이리버 발열 트리니 마그네틱 360도 듀얼 손난로 겸 보조배터리 2p (HW-D50)",
+      "desc": "자석으로 두 개가 하나로 붙었다 떼어 쓸 수 있는 매트 실버 원통형 듀얼 손난로 겸 보조배터리 (판매 페이지 제목·사진 기준)",
+      "price": "35,900원 (12/17 확인)",
+      "reviews": 381,
+      "icon": "🔥",
+      "img": "img/p005.jpg",
+      "link": "https://link.coupang.com/a/jyBwW1Iow1"
     }
   ]
 }
