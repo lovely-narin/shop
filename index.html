@@ -76,6 +76,7 @@
              font-size:13px;line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;}
   .ai-notice .mark{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--rose-soft);color:var(--rose);
                    font-family:var(--serif);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .bio[hidden],.ai-notice[hidden]{display:none;}
 
   .socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
   .socials:empty{display:none;}
@@ -177,8 +178,8 @@
     <div class="eyebrow">Narin's Showroom</div>
     <h1 class="name" id="name">나린</h1>
     <div class="handle" id="handle">@lovely.narin</div>
-    <p class="bio" id="bio">AI 가상 인물 나린이 골라요<br>생활이 편해지는 아이디어템 중 검증된 후기 제품만 소개해요</p>
-    <div class="ai-notice" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI 가상 인물 나린이<br>검증된 후기 제품만 골라 소개해요.</span></div>
+    <p class="bio" id="bio" hidden></p>
+    <div class="ai-notice" id="aiNoticeBox" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI 가상 인물 나린이<br>생활이 편해지는 아이디어템 중 검증된 후기 제품만 소개해요.</span></div>
     <nav class="socials" id="socials" aria-label="나린 채널"></nav>
   </header>
 
@@ -378,8 +379,18 @@ function renderProfile(){
   if (av && $("avatar").getAttribute("src") !== av) $("avatar").src = av;
   if (pf.name) $("name").textContent = pf.name;
   if (pf.handle) $("handle").textContent = pf.handle;
-  if (pf.bio) $("bio").innerHTML = EBR(pf.bio);
-  if (DATA.ai_notice) $("aiNotice").innerHTML = EBR(DATA.ai_notice);
+  const bioEl = $("bio");
+  if (bioEl) {
+    const b = String(pf.bio || "").trim();
+    bioEl.innerHTML = b ? EBR(b) : "";
+    bioEl.hidden = !b;
+  }
+  const aiEl = $("aiNotice"), aiBox = $("aiNoticeBox");
+  if (aiEl && aiBox) {
+    const an = String(DATA.ai_notice || "").trim();
+    aiEl.innerHTML = an ? EBR(an) : "";
+    aiBox.hidden = !an;
+  }
   if (DATA.disclosure) $("disclosure").innerHTML = EBR(DATA.disclosure);
   $("socials").innerHTML = socialHtml(pf.links || {});
   bindSocial($("socials"));
