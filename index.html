@@ -489,9 +489,8 @@ function cardHtml(x){
       '<span class="pname">' + E(p.name) + '</span>' +
       (p.desc ? '<span class="pdesc">' + E(p.desc) + '</span>' : '') +
       (score.length ? '<span class="score">' + score.join(" · ") + '</span>' : '') +
-      (p.price ? '<span class="price">' + E(p.price) + '</span>' : '') +
       '<span class="sp"></span>' +
-      '<span class="go">' + (link ? '판매 페이지 보기 <span aria-hidden="true">›</span>' : '링크 준비 중') + '</span>' +
+      '<span class="go">' + (link ? '실시간 가격·쿠폰 보기 <span aria-hidden="true">›</span>' : '링크 준비 중') + '</span>' +
     '</span>';
   return link
     ? '<a class="item' + (x.picked ? ' picked' : '') + '" data-no="' + x.no + '" href="' + E(link) + '" target="_blank" rel="noopener nofollow sponsored">' + inner + '</a>'
