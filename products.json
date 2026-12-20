@@ -84,6 +84,54 @@
       "icon": "💳",
       "img": "img/p006.jpg",
       "link": "https://link.coupang.com/a/jzBUXyGisK"
+    },
+    {
+      "no": 7,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "오아 듀얼미스트 미니 휴대용 무선 가습기 (oa-hm048, 화이트)",
+      "desc": "책상이나 차 컵홀더 옆에 두고 쓰는 듀얼미스트 무선 미니 가습기 (판매 페이지 제목·사진 기준)",
+      "price": "27,800원 (12/21 확인)",
+      "reviews": 13174,
+      "icon": "💧",
+      "img": "img/p007.jpg",
+      "link": "https://link.coupang.com/a/jDNDwNdBnw"
+    },
+    {
+      "no": 8,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "듀플렉스 쎄라아이 무선 온열 눈마사지기 (DP-EM70, 블랙)",
+      "desc": "하루 끝 모니터로 뻑뻑한 눈가를 따뜻하게 감싸는 무선 온열 눈마사지기 (판매 페이지 제목·사진 기준)",
+      "price": "32,500원 (12/21 확인)",
+      "reviews": 8053,
+      "icon": "😌",
+      "img": "img/p008.jpg",
+      "link": "https://link.coupang.com/a/jDNDGgAPam"
+    },
+    {
+      "no": 9,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "아우리넥스 휴대용 셀프 타이어 공기압 주입기 (블랙)",
+      "desc": "한파에 타이어 공기압 경고등 떴을 때 주차장에서 바로 맞추는 휴대용 무선 주입기 (판매 페이지 제목·사진 기준)",
+      "price": "22,900원 (12/21 확인)",
+      "reviews": 7151,
+      "icon": "🛞",
+      "img": "img/p009.jpg",
+      "link": "https://link.coupang.com/a/jDNDQdYm4G"
+    },
+    {
+      "no": 10,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "이노웰 USB 보온 컵워머 머그워머 컵받침대 (피치핑크)",
+      "desc": "노트북 옆 커피나 차가 금방 식지 않게 받쳐 두는 슬림 USB 보온 컵워머 (판매 페이지 제목·사진 기준)",
+      "price": "19,900원 (12/21 확인)",
+      "reviews": 403,
+      "icon": "☕",
+      "img": "img/p010.jpg",
+      "link": "https://link.coupang.com/a/jDND0lLU72"
     }
   ]
 }
