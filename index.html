@@ -105,6 +105,11 @@
                 border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;}
   .search-clear.show{display:flex;}
   .search-clear:hover{background:var(--line);}
+  /* 12-21 페이지 넘김(pager) */
+  .pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0 0;}
+  .pager button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+  .pager button.on{background:var(--rose);border-color:var(--rose);color:var(--rose-on);}
+  .pager button:disabled{opacity:.35;cursor:default;}
   .more-wrap{padding-top:16px;text-align:center;}
   .more-wrap[hidden]{display:none;}
   .more-btn{font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);
@@ -309,11 +314,11 @@ const SOCIALS = [
 ];
 
 const $ = id => document.getElementById(id);
-const PAGE_SIZE = 30;
+const PAGE_SIZE = 12;  // 12-21 페이지 넘김(번호 버튼) · 2열·3열 모두 줄이 딱 맞게 12
 let DATA = null;
 let active = "전체";
 let searchQuery = (params.get("q") || "").trim();
-let visibleLimit = PAGE_SIZE;
+let page = 1;
 let searchTrackTimer = 0;
 
 const searchInputEl = $("searchInput");
@@ -335,7 +340,7 @@ if (searchInputEl) {
   }
   searchInputEl.addEventListener("input", () => {
     searchQuery = searchInputEl.value || "";
-    visibleLimit = PAGE_SIZE;
+    page = 1;
     if (searchClearEl) searchClearEl.classList.toggle("show", searchQuery.trim().length > 0);
     if (DATA) renderGrid();
     scheduleSearchTrack(searchQuery);
@@ -345,17 +350,21 @@ if (searchClearEl && searchInputEl) {
   searchClearEl.addEventListener("click", () => {
     if (searchTrackTimer) clearTimeout(searchTrackTimer);
     searchQuery = "";
-    visibleLimit = PAGE_SIZE;
+    page = 1;
     searchInputEl.value = "";
     searchClearEl.classList.remove("show");
     searchInputEl.focus();
     if (DATA) renderGrid();
   });
 }
-if (moreBtnEl) {
-  moreBtnEl.addEventListener("click", () => {
-    visibleLimit += PAGE_SIZE;
-    if (DATA) renderGrid();
+if (moreWrapEl) {
+  moreWrapEl.addEventListener("click", ev => {
+    const b = ev.target && ev.target.closest ? ev.target.closest("button[data-pg]") : null;
+    if (!b || b.disabled || !DATA) return;
+    page = Number(b.getAttribute("data-pg")) || 1;
+    renderGrid();
+    const top = $("grid").getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
   });
 }
 
@@ -434,7 +443,7 @@ function renderChips(){
   ).join("");
   chips.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
     active = b.getAttribute("data-cat");
-    visibleLimit = PAGE_SIZE;
+    page = 1;
     chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     renderGrid();
   }));
@@ -517,13 +526,19 @@ function renderGrid(){
     grid.innerHTML = '<div class="empty"><p>번호나 이름으로 다시 찾아봐 👀</p></div>';
     return;
   }
-  const shown = list.slice(0, visibleLimit);
-  if (moreWrapEl && moreBtnEl) {
-    const rest = list.length - shown.length;
-    if (rest > 0) {
-      moreBtnEl.textContent = "더 보기 (" + rest + "개 더)";
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (page > pages) page = pages;
+  const shown = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  if (moreWrapEl) {
+    if (pages > 1) {
+      const mk = (label, to, on, dis) => '<button type="button" data-pg="' + to + '"' + (on ? ' class="on" aria-current="page"' : '') + (dis ? ' disabled' : '') + '>' + label + '</button>';
+      let h = mk("‹ 이전", page - 1, false, page === 1);
+      for (let i = 1; i <= pages; i++) h += mk(i, i, i === page, false);
+      h += mk("다음 ›", page + 1, false, page === pages);
+      moreWrapEl.innerHTML = '<nav class="pager" aria-label="상품 페이지">' + h + '</nav>';
       moreWrapEl.hidden = false;
     } else {
+      moreWrapEl.innerHTML = "";
       moreWrapEl.hidden = true;
     }
   }
