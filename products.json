@@ -132,6 +132,54 @@
       "icon": "☕",
       "img": "img/p010.jpg",
       "link": "https://link.coupang.com/a/jDND0lLU72"
+    },
+    {
+      "no": 11,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "Zeviro 돈모 코트 먼지제거 옷솔",
+      "desc": "코트 결 따라 빗어 먼지를 정리하는 돈모 옷솔, 나무 손잡이와 고리 끈 (판매 페이지 제목·사진 기준)",
+      "price": "10,900원 (12/22 확인)",
+      "reviews": 150,
+      "icon": "🧥",
+      "img": "img/p011.jpg",
+      "link": "https://link.coupang.com/a/jGmYUqNP08"
+    },
+    {
+      "no": 12,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "데일리픽 기내용·사무실 발해먹 (블랙)",
+      "desc": "책상 밑·기내 좌석에 걸어 발을 올리는 접이식 풋레스트 해먹, 파우치 포함 (판매 페이지 제목·사진 기준)",
+      "price": "5,010원 (12/22 확인)",
+      "reviews": 1209,
+      "icon": "🦶",
+      "img": "img/p012.jpg",
+      "link": "https://link.coupang.com/a/jGmYUwf0YC"
+    },
+    {
+      "no": 13,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "와이스타일 사계절 논슬립 소파커버 (다크그레이)",
+      "desc": "소파에 통째로 덮어 쓰는 사계절 다용도 논슬립 커버, 1~5인용 표기 (판매 페이지 제목·사진 기준)",
+      "price": "15,580원 (12/22 확인)",
+      "reviews": 154,
+      "icon": "🛋️",
+      "img": "img/p013.jpg",
+      "link": "https://link.coupang.com/a/jGmYUB7Kp2"
+    },
+    {
+      "no": 14,
+      "cat": "아이디어템",
+      "store": "쿠팡",
+      "name": "타포 3K 5MP 회전형 홈카메라 Tapo C230",
+      "desc": "3K 5MP 회전형 스마트 홈 WiFi 카메라, Tapo C230 (판매 페이지 제목 기준)",
+      "price": "63,920원 (12/22 확인)",
+      "reviews": 1000,
+      "icon": "📷",
+      "img": "img/p014.jpg",
+      "link": "https://link.coupang.com/a/jGmYUHTzjg"
     }
   ]
 }
